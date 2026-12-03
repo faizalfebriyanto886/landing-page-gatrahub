@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gatra Hub — Absen, cuti, dan agenda kantor dari ponsel</title>
+  <meta name="description" content="Gatra Hub membantu karyawan absen dengan selfie, mengajukan cuti tanpa kertas, dan melihat agenda perusahaan di satu app." />
+  <meta name="theme-color" content="#056536" />
+  <link rel="icon" type="image/png" href="assets/logo-256.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== ICON SPRITE ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-calgrid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Gatra Hub, ke atas">
+      <img src="assets/logo-256.png" alt="" width="40" height="40" />
+      <span>Gatra<b>Hub</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <!-- TODO: arahkan CTA ke Play Store / App Store / form demo setelah cara distribusi app ditentukan -->
+    <a href="#mulai" class="btn btn-primary btn-sm nav-cta">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-copy">
+    <span class="pill reveal"><span class="pill-dot"></span> Aplikasi HR untuk karyawan</span>
+    <h1 class="reveal">Absen, cuti, dan agenda kantor,<br /><span class="hl">semua dari ponsel.</span></h1>
+    <p class="lead reveal">Gatra Hub membantu karyawan absen dengan selfie, mengajukan cuti tanpa kertas, dan melihat agenda perusahaan di satu app.</p>
+    <div class="hero-ctas reveal">
+      <a href="#mulai" class="btn btn-primary">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+      <a href="#fitur" class="btn btn-ghost">Lihat fiturnya</a>
+    </div>
+    <div class="hero-proof reveal">
+      <div class="proof-icons">
+        <span style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-finger"/></svg></span>
+        <span style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span>
+        <span style="--c:#FDF0DE;--f:#E8890C"><svg><use href="#i-clipboard"/></svg></span>
+      </div>
+      <p>Absen selesai dalam
+        <span class="odo" data-odo="2"></span> langkah: <b>geser</b> lalu <b>selfie</b>.</p>
+    </div>
+  </div>
+
+  <div class="container hero-stage">
+    <!-- left phone: Aktivitas -->
+    <div class="phone phone-side phone-left" aria-hidden="true">
+      <div class="screen">
+        <div class="sb"><span>09:41</span><span class="sb-r"><i></i><i></i><i class="bat"></i></span></div>
+        <div class="scr-pad">
+          <p class="scr-title">Aktivitas</p>
+          <div class="seg"><span class="on">Absen</span><span>Pengajuan</span></div>
+          <div class="search-row"><div class="search"><svg><use href="#i-search"/></svg>Cari riwayat absen</div><div class="filter"><svg><use href="#i-sliders"/></svg></div></div>
+          <div class="hist">
+            <div class="hist-top"><span class="tag tag-out"><svg><use href="#i-logout"/></svg>Jam Keluar</span><span class="tag tag-ok">Tepat Waktu</span></div>
+            <p class="hist-time">17:04<small>:12 WIB</small></p>
+            <p class="hist-date"><svg><use href="#i-calendar"/></svg>Rabu, 2 Des 2026</p>
+            <div class="hist-meta"><span class="mi mi-blue"><svg><use href="#i-clock"/></svg></span><b>Reguler (08:00 - 17:00)</b></div>
+            <div class="hist-meta"><span class="mi mi-green"><svg><use href="#i-pin"/></svg></span><div><b>Kantor Pusat</b><small>Jakarta Pusat</small></div></div>
+          </div>
+          <div class="hist">
+            <div class="hist-top"><span class="tag tag-in"><svg><use href="#i-login"/></svg>Jam Masuk</span><span class="tag tag-ok">Tepat Waktu</span></div>
+            <p class="hist-time">07:48<small>:30 WIB</small></p>
+            <p class="hist-date"><svg><use href="#i-calendar"/></svg>Rabu, 2 Des 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- center phone: Beranda -->
+    <div class="phone phone-main" aria-label="Tampilan Beranda Gatra Hub" role="img">
+      <div class="screen">
+        <div class="scr-home">
+          <div class="home-head">
+            <div class="sb sb-light"><span>09:41</span><span class="sb-r"><i></i><i></i><i class="bat"></i></span></div>
+            <div class="home-greet">
+              <div><small>Kamis, 3 Des</small><h4>Selamat pagi,<br />Andi 👋</h4></div>
+              <div class="av">A<i></i></div>
+            </div>
+          </div>
+          <div class="att-card">
+            <div class="att-row">
+              <div><p class="lbl">WAKTU SAAT INI</p><p class="big">07:52</p></div>
+              <span class="badge badge-ok"><i></i>Tepat Waktu</span>
+            </div>
+            <p class="sched"><svg><use href="#i-clock"/></svg><b>08:00 - 17:00</b><span>Jadwal Kerja</span></p>
+            <div class="swipe">
+              <span class="knob"><svg><use href="#i-login"/></svg></span>
+              <span class="swipe-t">Geser untuk Check In</span>
+              <svg class="swipe-c"><use href="#i-right"/></svg>
+            </div>
+            <p class="status">Status saat ini: <b>Belum Check In</b></p>
+            <div class="io">
+              <div><p><svg class="g"><use href="#i-login"/></svg>Check In</p><b>--:--</b></div>
+              <div><p><svg class="r"><use href="#i-logout"/></svg>Check Out</p><b>--:--</b></div>
+            </div>
+          </div>
+          <p class="menu-t">Menu Cepat</p>
+          <div class="qm">
+            <div><span style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-finger"/></svg></span>Absen</div>
+            <div><span style="--c:#FDF0DE;--f:#E8890C"><svg><use href="#i-clipboard"/></svg></span>Pengajuan</div>
+            <div><span style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span>Kalender</div>
+            <div><span style="--c:#FBF3DC;--f:#DBAD2F"><svg><use href="#i-star"/></svg></span>Poin</div>
+          </div>
+          <div class="bnav">
+            <span class="on"><i><svg><use href="#i-home"/></svg></i>Beranda</span>
+            <span><i><svg><use href="#i-history"/></svg></i>Aktivitas</span>
+            <span class="fab"><svg><use href="#i-finger"/></svg></span>
+            <span><i><svg><use href="#i-wallet"/></svg></i>Keuangan</span>
+            <span><i><svg><use href="#i-bell"/></svg></i>Notifikasi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right phone: Kalender -->
+    <div class="phone phone-side phone-right" aria-hidden="true">
+      <div class="screen">
+        <div class="scr-cal">
+          <div class="sb"><span>09:41</span><span class="sb-r"><i></i><i></i><i class="bat"></i></span></div>
+          <div class="scr-pad">
+            <p class="cal-top"><svg><use href="#i-back"/></svg>Kalender</p>
+            <div class="cal-month"><p>3 Des 2026 <span>Kamis</span></p><span><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></span></div>
+            <div class="cal-grid" data-cal></div>
+            <div class="agenda-head"><b>Agenda 3 Des</b><span class="add"><svg><use href="#i-plus"/></svg></span></div>
+            <div class="agenda"><span class="ag-ic" style="--f:#E37360"><svg><use href="#i-circle"/></svg></span><div><small>Tugas</small><b>Kirim laporan mingguan</b><small>09:00 - 10:00</small></div></div>
+            <div class="agenda"><span class="ag-ic" style="--f:#1F9A5E"><svg><use href="#i-calendar"/></svg></span><div><small>Acara</small><b>Rapat mingguan tim</b><small>10:00 - 11:00</small></div></div>
+            <div class="agenda"><span class="ag-ic" style="--f:#2F6BDB"><svg><use href="#i-bell"/></svg></span><div><small>Pengingat</small><b>Daily Report</b><small>16:00 - 16:30</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- floating chips -->
+    <div class="chip chip-a float" aria-hidden="true">
+      <span class="chip-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-check"/></svg></span>
+      <div><b>Check In Berhasil</b><small>07:53 · Tepat Waktu</small></div>
+    </div>
+    <div class="chip chip-b float" aria-hidden="true" style="animation-delay:-2s">
+      <span class="chip-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-pin"/></svg></span>
+      <div><b>Dalam Radius Kantor</b><small>25 m dari Kantor Pusat</small></div>
+    </div>
+    <div class="chip chip-c float" aria-hidden="true" style="animation-delay:-4s">
+      <span class="chip-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calendar"/></svg></span>
+      <div><b>Rapat mingguan tim</b><small>Hari ini · 10:00</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<section class="marquee-wrap" aria-label="Ringkasan fitur">
+  <p class="marquee-cap">Semua yang karyawan butuhkan di setiap hari kerja</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#056536"><svg><use href="#i-camera"/></svg></span><div class="mq-txt"><b>Absen selfie</b><small>Foto &amp; verifikasi lokasi</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span><div class="mq-txt"><b>Kalender &amp; agenda</b><small>Agenda kantor di Beranda</small></div><em class="mq-tag">Agenda</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#FDEFEC;--f:#E37360"><svg><use href="#i-history"/></svg></span><div class="mq-txt"><b>Riwayat absen</b><small>Masuk &amp; pulang tercatat</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#FBF3DE;--f:#B8901C"><svg><use href="#i-clipboard"/></svg></span><div class="mq-txt"><b>Rekap kehadiran</b><small>Ringkasan per bulan</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#F1EAFB;--f:#7A4FD0"><svg><use href="#i-file"/></svg></span><div class="mq-txt"><b>Cuti, ijin &amp; sakit</b><small>Ajukan tanpa kertas</small></div><em class="mq-tag">Pengajuan</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#1F9A5E"><svg><use href="#i-clock"/></svg></span><div class="mq-txt"><b>Jadwal kerja dari HR</b><small>Shift kerja hari ini</small></div><em class="mq-tag">Jadwal</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#E6F4EC;--f:#056536"><svg><use href="#i-camera"/></svg></span><div class="mq-txt"><b>Absen selfie</b><small>Foto &amp; verifikasi lokasi</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span><div class="mq-txt"><b>Kalender &amp; agenda</b><small>Agenda kantor di Beranda</small></div><em class="mq-tag">Agenda</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#FDEFEC;--f:#E37360"><svg><use href="#i-history"/></svg></span><div class="mq-txt"><b>Riwayat absen</b><small>Masuk &amp; pulang tercatat</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#FBF3DE;--f:#B8901C"><svg><use href="#i-clipboard"/></svg></span><div class="mq-txt"><b>Rekap kehadiran</b><small>Ringkasan per bulan</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#F1EAFB;--f:#7A4FD0"><svg><use href="#i-file"/></svg></span><div class="mq-txt"><b>Cuti, ijin &amp; sakit</b><small>Ajukan tanpa kertas</small></div><em class="mq-tag">Pengajuan</em></div>
+      <div class="mq-card" aria-hidden="true"><span class="mq-ic" style="--c:#E6F4EC;--f:#1F9A5E"><svg><use href="#i-clock"/></svg></span><div class="mq-txt"><b>Jadwal kerja dari HR</b><small>Shift kerja hari ini</small></div><em class="mq-tag">Jadwal</em></div>
+    </div>
+  </div>
+  <div class="marquee marquee-rev" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="mq-card"><span class="mq-ic" style="--c:#FBF3DE;--f:#B8901C"><svg><use href="#i-clipboard"/></svg></span><div class="mq-txt"><b>Rekap kehadiran</b><small>Ringkasan per bulan</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#F1EAFB;--f:#7A4FD0"><svg><use href="#i-file"/></svg></span><div class="mq-txt"><b>Cuti, ijin &amp; sakit</b><small>Ajukan tanpa kertas</small></div><em class="mq-tag">Pengajuan</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#1F9A5E"><svg><use href="#i-clock"/></svg></span><div class="mq-txt"><b>Jadwal kerja dari HR</b><small>Shift kerja hari ini</small></div><em class="mq-tag">Jadwal</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#056536"><svg><use href="#i-camera"/></svg></span><div class="mq-txt"><b>Absen selfie</b><small>Foto &amp; verifikasi lokasi</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span><div class="mq-txt"><b>Kalender &amp; agenda</b><small>Agenda kantor di Beranda</small></div><em class="mq-tag">Agenda</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#FDEFEC;--f:#E37360"><svg><use href="#i-history"/></svg></span><div class="mq-txt"><b>Riwayat absen</b><small>Masuk &amp; pulang tercatat</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#FBF3DE;--f:#B8901C"><svg><use href="#i-clipboard"/></svg></span><div class="mq-txt"><b>Rekap kehadiran</b><small>Ringkasan per bulan</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#F1EAFB;--f:#7A4FD0"><svg><use href="#i-file"/></svg></span><div class="mq-txt"><b>Cuti, ijin &amp; sakit</b><small>Ajukan tanpa kertas</small></div><em class="mq-tag">Pengajuan</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#1F9A5E"><svg><use href="#i-clock"/></svg></span><div class="mq-txt"><b>Jadwal kerja dari HR</b><small>Shift kerja hari ini</small></div><em class="mq-tag">Jadwal</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6F4EC;--f:#056536"><svg><use href="#i-camera"/></svg></span><div class="mq-txt"><b>Absen selfie</b><small>Foto &amp; verifikasi lokasi</small></div><em class="mq-tag">Absensi</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span><div class="mq-txt"><b>Kalender &amp; agenda</b><small>Agenda kantor di Beranda</small></div><em class="mq-tag">Agenda</em></div>
+      <div class="mq-card"><span class="mq-ic" style="--c:#FDEFEC;--f:#E37360"><svg><use href="#i-history"/></svg></span><div class="mq-txt"><b>Riwayat absen</b><small>Masuk &amp; pulang tercatat</small></div><em class="mq-tag">Absensi</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLUTION ===================== -->
+<section class="section solution">
+  <div class="container solution-grid">
+    <div class="solution-copy reveal">
+      <h2 class="statement">Gatra Hub adalah <span class="hl">satu app</span> untuk absen, agenda, dan pengajuan karyawan.</h2>
+      <p class="lead">HR mengatur jadwal kerja dan agenda perusahaan. Karyawan tinggal buka ponsel: jadwal hari ini, status kehadiran, dan agenda kantor sudah ada di Beranda.</p>
+      <a href="#mulai" class="btn btn-primary">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="collage reveal" aria-hidden="true">
+      <div class="collage-panel">
+        <img src="assets/on_board_1.svg" alt="" class="collage-img" />
+      </div>
+      <div class="mini mini-sched float">
+        <span class="chip-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-clock"/></svg></span>
+        <div><small>Jadwal Kerja</small><b>Reguler · 08:00 - 17:00</b></div>
+      </div>
+      <div class="mini mini-qm float" style="animation-delay:-3s">
+        <div class="qm qm-mini">
+          <div><span style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-finger"/></svg></span>Absen</div>
+          <div><span style="--c:#FDF0DE;--f:#E8890C"><svg><use href="#i-clipboard"/></svg></span>Pengajuan</div>
+          <div><span style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span>Kalender</div>
+        </div>
+      </div>
+      <div class="mini mini-io float" style="animation-delay:-1.5s">
+        <div class="io io-mini">
+          <div><p><svg class="g"><use href="#i-login"/></svg>Check In</p><b>07:53</b></div>
+          <div><p><svg class="r"><use href="#i-logout"/></svg>Check Out</p><b>17:04</b></div>
+        </div>
+        <p class="done"><svg><use href="#i-check"/></svg>Absensi hari ini selesai</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES (BENTO) ===================== -->
+<section class="section features" id="fitur">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><svg><use href="#i-spark"/></svg>Fitur Utama</span>
+      <h2>Fitur yang dipakai setiap hari kerja</h2>
+    </div>
+
+    <div class="bento">
+      <!-- Absensi -->
+      <article class="card card-absen reveal">
+        <div class="card-copy">
+          <span class="card-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-finger"/></svg></span>
+          <h3>Absensi selfie + GPS</h3>
+          <p>Absen cukup geser dan selfie. Status tepat waktu langsung terlihat, mengikuti jadwal dari HR.</p>
+          <ul class="ticks">
+            <li><svg><use href="#i-check"/></svg>Selfie disimpan sebagai bukti kehadiran</li>
+            <li><svg><use href="#i-check"/></svg>Lokasi dan jarak ke kantor tampil sebelum absen</li>
+          </ul>
+        </div>
+        <div class="cam-ui" aria-hidden="true">
+          <div class="cam-top">
+            <div class="cam-time"><small>Jam Sekarang</small><b data-clock-s>07:52:31</b><small>Kamis, 3 Des 2026</small></div>
+            <div class="cam-shift"><small>Shift Kerja</small><span><svg><use href="#i-clock"/></svg>Reguler<svg class="lk"><use href="#i-lock"/></svg></span><small>08:00 - 17:00</small></div>
+          </div>
+          <div class="cam-loc"><svg class="p"><use href="#i-pin"/></svg><div><b>Lokasi Anda: <em>Dalam Radius Kantor</em></b><small>25 m dari Kantor Pusat</small></div><svg class="t"><use href="#i-locate"/></svg></div>
+          <div class="cam-view">
+            <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+            <div class="face-oval"><span class="scan"></span>
+              <svg class="face" viewBox="0 0 100 120"><circle cx="50" cy="44" r="24"/><path d="M10 120c4-26 20-40 40-40s36 14 40 40"/></svg>
+            </div>
+            <p class="cam-hint">Posisikan wajah di dalam oval</p>
+          </div>
+          <div class="cam-tog"><span class="on">ABSEN MASUK</span><span>ABSEN PULANG</span></div>
+          <div class="cam-ctrl"><span><svg><use href="#i-image"/></svg></span><span class="shutter"><svg><use href="#i-camera"/></svg></span><span><svg><use href="#i-rotate"/></svg></span></div>
+        </div>
+      </article>
+
+      <!-- Kalender -->
+      <article class="card card-cal reveal">
+        <span class="card-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-calgrid"/></svg></span>
+        <h3>Kalender &amp; agenda</h3>
+        <p>Agenda perusahaan sampai ke semua karyawan. Agenda pribadi tetap milik Anda.</p>
+        <div class="cal-card" aria-hidden="true">
+          <div class="cal-month sm"><p>Desember 2026</p><span><svg><use href="#i-left"/></svg><svg><use href="#i-right"/></svg></span></div>
+          <div class="cal-grid sm" data-cal></div>
+          <div class="legend"><span style="--f:#E37360">Tugas</span><span style="--f:#1F9A5E">Acara</span><span style="--f:#2F6BDB">Pengingat</span></div>
+        </div>
+      </article>
+
+      <!-- Riwayat -->
+      <article class="card card-hist reveal">
+        <span class="card-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-history"/></svg></span>
+        <h3>Riwayat absen</h3>
+        <p>Jam masuk, jam keluar, dan statusnya tersimpan per hari. Bisa dicari kapan saja.</p>
+        <div class="hist-stack" aria-hidden="true">
+          <div class="hrow"><span class="tag tag-in"><svg><use href="#i-login"/></svg>Masuk</span><b>07:48</b><span class="tag tag-ok">Tepat Waktu</span></div>
+          <div class="hrow"><span class="tag tag-out"><svg><use href="#i-logout"/></svg>Keluar</span><b>17:04</b><span class="tag tag-ok">Tepat Waktu</span></div>
+          <div class="hrow"><span class="tag tag-in"><svg><use href="#i-login"/></svg>Masuk</span><b>08:12</b><span class="tag tag-late">Terlambat</span></div>
+        </div>
+      </article>
+
+      <!-- Rekap -->
+      <article class="card card-rekap reveal">
+        <span class="card-ic" style="--c:#FBF3DC;--f:#B8901C"><svg><use href="#i-users"/></svg></span>
+        <h3>Rekap kehadiran</h3>
+        <p>Rekap kehadiran bulan ini selalu ada di tangan, tanpa menunggu laporan HR.</p>
+        <div class="rekap" aria-hidden="true">
+          <div class="ring" style="--p:85.7"><div><b>18</b><small>/ 21 hari</small></div></div>
+          <ul>
+            <li><i style="--f:#056536"></i>Tepat Waktu <b>16</b></li>
+            <li><i style="--f:#E8890C"></i>Terlambat <b>2</b></li>
+            <li><i style="--f:#2F6BDB"></i>Cuti <b>0</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Get the app -->
+      <article class="card card-get reveal">
+        <img src="assets/logo-256.png" alt="Logo Gatra Hub" width="72" height="72" />
+        <h3>Satu app untuk absen, agenda, dan pengajuan.</h3>
+        <a href="#mulai" class="btn btn-light">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <!-- Pengajuan (segera hadir) -->
+      <article class="card card-more reveal">
+        <div class="more-head">
+          <div>
+            <span class="soon">Segera hadir</span>
+            <h3>Cuti, Ijin &amp; Sakit</h3>
+            <p>Ajukan cuti, ijin, atau sakit, lalu pantau persetujuan Atasan dan HRD dari ponsel.</p>
+          </div>
+        </div>
+        <div class="more-grid">
+          <div class="more-item"><span class="mi-ic" style="--c:#FDF0DE;--f:#E8890C"><svg><use href="#i-calendar"/></svg></span><div><h4>Cuti</h4><p>Cuti Tahunan dan cuti khusus, lengkap dengan dasar hukumnya.</p></div></div>
+          <div class="more-item"><span class="mi-ic" style="--c:#E6EEFC;--f:#2F6BDB"><svg><use href="#i-clock"/></svg></span><div><h4>Ijin</h4><p>Terlambat, pulang cepat, keluar kantor, atau setengah hari.</p></div></div>
+          <div class="more-item"><span class="mi-ic" style="--c:#FCE8E6;--f:#D9483B"><svg><use href="#i-file"/></svg></span><div><h4>Sakit</h4><p>Lampirkan surat dokter dalam PDF atau foto, maksimal 5 MB.</p></div></div>
+          <div class="more-item"><span class="mi-ic" style="--c:#E5F4ED;--f:#056536"><svg><use href="#i-shield"/></svg></span><div><h4>Alur persetujuan</h4><p>Atasan Langsung lalu HRD, termasuk alasan bila ditolak.</p></div></div>
+          <div class="more-item"><span class="mi-ic" style="--c:#FBF3DC;--f:#B8901C"><svg><use href="#i-zap"/></svg></span><div><h4>Durasi otomatis</h4><p>Dihitung dalam hari kerja; Sabtu dan Minggu tidak dihitung.</p></div></div>
+          <div class="more-item"><span class="mi-ic" style="--c:#E3ECE7;--f:#2E3832"><svg><use href="#i-sliders"/></svg></span><div><h4>Sisa kuota</h4><p>Sisa cuti terlihat sebelum Anda mengajukan.</p></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BENEFITS ===================== -->
+<section class="section benefits" id="keunggulan">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><svg><use href="#i-spark"/></svg>Keunggulan</span>
+      <h2>Kurangi formulir kertas dan pesan bolak-balik ke HR</h2>
+    </div>
+
+    <div class="benefit reveal">
+      <div class="benefit-visual bv-1" aria-hidden="true">
+        <div class="dialog">
+          <span class="dialog-ic"><svg><use href="#i-check"/></svg></span>
+          <b>Check In Berhasil</b>
+          <p class="dialog-time">07:53</p>
+          <span class="badge badge-ok"><i></i>Tepat Waktu</span>
+          <span class="btn-mini">Selesai</span>
+        </div>
+        <div class="bv-chip float"><svg><use href="#i-clock"/></svg>Total kerja 8 jam 5 mnt</div>
+      </div>
+      <div class="benefit-copy">
+        <span class="b-label">Hemat waktu</span>
+        <h3>Absen selesai dalam dua langkah</h3>
+        <p>Geser untuk check in, ambil selfie, dan absensi langsung terkirim. Saat pulang, total jam kerja hari itu langsung muncul.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Status tepat waktu atau terlambat langsung terlihat</li>
+          <li><svg><use href="#i-check"/></svg>Jadwal kerja hari ini tampil di Beranda</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="benefit benefit-rev reveal">
+      <div class="benefit-visual bv-2" aria-hidden="true">
+        <div class="form-card">
+          <p class="fc-t">Tambah Agenda</p>
+          <p class="fc-l">Jenis Agenda</p>
+          <div class="fc-types"><span class="t-tugas"><svg><use href="#i-circle"/></svg>Tugas</span><span class="on"><svg><use href="#i-calendar"/></svg>Acara</span><span><svg><use href="#i-bell"/></svg>Pengingat</span></div>
+          <p class="fc-l">Judul</p>
+          <div class="fc-in">Rapat mingguan tim</div>
+          <div class="fc-two"><div><p class="fc-l">Jam Mulai</p><div class="fc-in">10:00 <svg><use href="#i-clock"/></svg></div></div><div><p class="fc-l">Jam Selesai</p><div class="fc-in">11:00 <svg><use href="#i-clock"/></svg></div></div></div>
+          <div class="fc-switch"><div><b>Agenda perusahaan</b><small>Tampil di kalender semua karyawan</small></div><span class="sw"></span></div>
+          <span class="fc-btn">Simpan Agenda</span>
+        </div>
+      </div>
+      <div class="benefit-copy">
+        <span class="b-label">Jadwal tertata</span>
+        <h3>Agenda kantor tidak tercecer di grup chat</h3>
+        <p>Satu kalender berisi agenda pribadi karyawan dan agenda perusahaan dari HR. Tugas, acara, dan pengingat punya warna sendiri, jadi mudah dibedakan sekilas.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Agenda perusahaan sampai ke kalender semua karyawan sekaligus</li>
+          <li><svg><use href="#i-check"/></svg>Hanya HR atau admin yang bisa membuat agenda perusahaan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="benefit reveal">
+      <div class="benefit-visual bv-3" aria-hidden="true">
+        <div class="profile-card">
+          <div class="pc-head"><span class="pc-av">A</span><div><b>Andi Pratama</b><small>Staf Operasional</small></div></div>
+          <div class="pc-body">
+            <p class="fc-l">Kehadiran Bulan Ini</p>
+            <p class="pc-big">18 <small>/ 21 hari</small></p>
+            <div class="bar"><i style="width:85.7%"></i></div>
+            <div class="pc-stats"><div><b>16</b><small>Tepat Waktu</small></div><div><b>2</b><small>Terlambat</small></div><div><b>0</b><small>Cuti</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="benefit-copy">
+        <span class="b-label">Transparan</span>
+        <h3>Rekap kehadiran tanpa menunggu laporan HR</h3>
+        <p>Karyawan bisa melihat sendiri berapa hari hadir bulan ini, berapa kali terlambat, dan riwayat absennya per hari.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Riwayat absen bisa dicari dan difilter</li>
+          <li><svg><use href="#i-check"/></svg>Rekap bulanan terangkum di Profil</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="section stats">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow eyebrow-dark"><svg><use href="#i-spark"/></svg>Sekilas</span>
+      <h2>Sederhana untuk karyawan, tertata untuk HR</h2>
+    </div>
+    <div class="stat-grid">
+      <div class="stat reveal">
+        <span class="stat-ic"><svg><use href="#i-finger"/></svg></span>
+        <p class="stat-num"><span class="odo" data-odo="2"></span></p>
+        <p class="stat-cap">langkah untuk absen: geser, lalu selfie</p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-ic"><svg><use href="#i-calgrid"/></svg></span>
+        <p class="stat-num"><span class="odo" data-odo="3"></span></p>
+        <p class="stat-cap">jenis agenda berwarna: tugas, acara, pengingat</p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-ic"><svg><use href="#i-clipboard"/></svg></span>
+        <p class="stat-num"><span class="odo" data-odo="3"></span></p>
+        <p class="stat-cap">jenis pengajuan: cuti, ijin, dan sakit <em>(segera hadir)</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section how" id="cara-kerja">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><svg><use href="#i-spark"/></svg>Cara Kerja</span>
+      <h2>Mulai pakai Gatra Hub dalam tiga langkah</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-phone reveal">
+        <div class="how-glow" aria-hidden="true"></div>
+        <div class="phone phone-how" aria-hidden="true">
+          <div class="screen">
+            <!-- step 1: Beranda (clone injected by JS) -->
+            <div class="how-scr is-on" data-step="0"></div>
+            <!-- step 2: Kamera -->
+            <div class="how-scr" data-step="1"></div>
+            <!-- step 3: Kalender -->
+            <div class="how-scr" data-step="2"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step is-on" data-step="0" tabindex="0">
+          <span class="step-n">1</span>
+          <div><h3>Masuk dengan email kantor</h3><p>Jadwal kerja dari HR langsung tampil di Beranda, lengkap dengan jam kerja hari ini.</p></div>
+          <i class="step-bar"></i>
+        </li>
+        <li class="step" data-step="1" tabindex="0">
+          <span class="step-n">2</span>
+          <div><h3>Geser dan selfie</h3><p>Absen masuk atau pulang dengan selfie. Status tepat waktu atau terlambat langsung terlihat.</p></div>
+          <i class="step-bar"></i>
+        </li>
+        <li class="step" data-step="2" tabindex="0">
+          <span class="step-n">3</span>
+          <div><h3>Cek agenda dan pantau pengajuan</h3><p>Lihat agenda kantor di Kalender. Pengajuan cuti, ijin, dan sakit segera hadir.</p></div>
+          <i class="step-bar"></i>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section faq" id="faq">
+  <div class="container faq-grid">
+    <div class="sec-head sec-head-left reveal">
+      <span class="eyebrow"><svg><use href="#i-spark"/></svg>FAQ</span>
+      <h2>Pertanyaan yang sering diajukan</h2>
+      <p class="lead">Ada pertanyaan lain? Hubungi tim HR di kantor Anda.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details open>
+        <summary>Bagaimana cara absen di Gatra Hub?<span class="pm"></span></summary>
+        <p>Di Beranda, geser tombol "Geser untuk Check In", lalu ambil selfie di layar Ambil Foto &amp; Verifikasi. Absensi terkirim begitu foto diambil. Untuk pulang, lakukan hal yang sama dengan Check Out.</p>
+      </details>
+      <details>
+        <summary>Dari mana jadwal kerja saya berasal?<span class="pm"></span></summary>
+        <p>Jadwal kerja dan shift diatur oleh HR. Jika HR belum mengatur shift Anda, Beranda menampilkan "Jadwal Kerja Belum Tersedia".</p>
+      </details>
+      <details>
+        <summary>Siapa yang bisa melihat agenda saya?<span class="pm"></span></summary>
+        <p>Agenda pribadi hanya terlihat oleh Anda. Agenda perusahaan dibuat oleh HR atau admin dan tampil di kalender semua karyawan.</p>
+      </details>
+      <details>
+        <summary>Apa arti status Tepat Waktu dan Terlambat?<span class="pm"></span></summary>
+        <p>Status dihitung dari jam absen dibandingkan dengan jadwal kerja yang diatur HR. Statusnya langsung muncul setelah Anda absen dan tersimpan di riwayat Aktivitas.</p>
+      </details>
+      <details>
+        <summary>Kapan fitur cuti, ijin, dan sakit tersedia?<span class="pm"></span></summary>
+        <p>Tampilannya sudah siap dan fitur ini akan segera hadir. Setelah aktif, Anda bisa mengajukan, melampirkan surat dokter, dan memantau persetujuan Atasan lalu HRD dari ponsel.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-band" id="mulai">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-copy">
+        <h2>Langkah pertama menuju kantor<br />tanpa formulir kertas</h2>
+        <p>Absen, agenda, dan pengajuan karyawan di satu app.</p>
+        <!-- TODO: ganti href dengan tautan Play Store / App Store / form demo -->
+        <div class="cta-actions">
+          <a href="#" class="btn btn-light">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+          <a href="#" class="btn btn-outline-light">Minta demo</a>
+        </div>
+      </div>
+      <div class="cta-art" aria-hidden="true">
+        <div class="cta-card">
+          <div class="att-row"><div><p class="lbl">WAKTU SAAT INI</p><p class="big" data-clock>07:52</p></div><span class="badge badge-ok"><i></i>Tepat Waktu</span></div>
+          <div class="swipe swipe-done"><span class="knob"><svg><use href="#i-check"/></svg></span><span class="swipe-t">Absensi hari ini selesai</span></div>
+        </div>
+        <img src="assets/logo-256.png" alt="" class="cta-logo float" />
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand"><img src="assets/logo-256.png" alt="" width="40" height="40" /><span>Gatra<b>Hub</b></span></a>
+      <p>Aplikasi HR di ponsel untuk absen, agenda, dan pengajuan karyawan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produk</h4>
+      <a href="#fitur">Fitur</a><a href="#keunggulan">Keunggulan</a><a href="#cara-kerja">Cara Kerja</a><a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Fitur</h4>
+      <a href="#fitur">Absensi selfie</a><a href="#fitur">Kalender &amp; agenda</a><a href="#fitur">Riwayat absen</a><a href="#fitur">Cuti, Ijin &amp; Sakit</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span data-year>2026</span> Gatra Hub. Semua hak dilindungi.</p>
+    <a href="#top" class="to-top">Kembali ke atas <svg><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
