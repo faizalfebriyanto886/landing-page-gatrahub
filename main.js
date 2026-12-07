@@ -115,6 +115,24 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 
+  /* ---------- Salin SHA-256 APK ---------- */
+  $$('[data-copy]').forEach(btn => {
+    const src = $('[data-copy-src]', btn.parentElement);
+    const label = $('span', btn);
+    btn.addEventListener('click', async () => {
+      const text = src.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const r = document.createRange(); r.selectNodeContents(src);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        document.execCommand('copy');
+      }
+      btn.classList.add('is-done'); label.textContent = 'Tersalin';
+      setTimeout(() => { btn.classList.remove('is-done'); label.textContent = 'Salin'; }, 1800);
+    });
+  });
+
   /* ---------- Footer year ---------- */
   $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));
 })();

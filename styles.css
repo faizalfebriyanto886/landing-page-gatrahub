@@ -631,6 +631,24 @@ details[open] .pm::after { rotate: 0deg; }
 .cta-copy h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .cta-copy p { margin-top: 16px; font-size: 18px; color: rgba(255, 255, 255, .82); }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+/* unduh APK */
+.cta-copy .apk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 14px; font-size: 14px; }
+.apk-meta b { color: #fff; font-weight: 600; }
+.apk-meta span { opacity: .5; }
+.apk-steps { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, .82); }
+.apk-steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
+.apk-steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, .16); color: #fff; }
+.apk-steps b { color: #fff; font-weight: 600; }
+.apk-verify { margin-top: 20px; font-size: 13px; color: rgba(255, 255, 255, .75); max-width: 560px; }
+.apk-verify summary { cursor: pointer; font-weight: 600; color: #fff; width: fit-content; }
+.apk-verify summary:hover { color: var(--glow); }
+.cta-copy .apk-verify > p { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, .7); }
+.apk-verify code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.apk-hash { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
+.apk-hash code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, .22); color: #fff; font-size: 12px; line-height: 1.5; word-break: break-all; }
+.apk-copy { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 10px; background: transparent; color: #fff; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s; }
+.apk-copy:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+.apk-copy.is-done { border-color: var(--glow); color: var(--glow); }
 .cta-art { position: relative; height: 280px; }
 .cta-card { position: absolute; right: 30px; top: 30px; width: 340px; font-size: 10px; background: #fff; color: var(--text); border-radius: 2.6em; padding: 2.2em; box-shadow: var(--shadow-lg); rotate: 3deg; }
 .cta-logo { position: absolute; left: 0; bottom: 0; width: 110px; height: 110px; border-radius: 28px; border: 4px solid #fff; box-shadow: var(--shadow-lg); }

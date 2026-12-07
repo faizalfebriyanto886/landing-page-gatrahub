@@ -51,6 +51,8 @@
     <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
   </defs>
 </svg>
@@ -68,8 +70,7 @@
       <a href="#cara-kerja">Cara Kerja</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <!-- TODO: arahkan CTA ke Play Store / App Store / form demo setelah cara distribusi app ditentukan -->
-    <a href="#mulai" class="btn btn-primary btn-sm nav-cta">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+    <a href="#mulai" class="btn btn-primary btn-sm nav-cta">Unduh APK <svg><use href="#i-download"/></svg></a>
     <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
@@ -568,11 +569,37 @@
       <div class="cta-copy">
         <h2>Langkah pertama menuju kantor<br />tanpa formulir kertas</h2>
         <p>Absen, agenda, dan pengajuan karyawan di satu app.</p>
-        <!-- TODO: ganti href dengan tautan Play Store / App Store / form demo -->
+        <!--
+          UNDUH APK — perbarui setiap rilis:
+          · href "/download/android" = URL tetap di server, alihkan (redirect) ke file versi terbaru,
+            mis. /download/gatra-hub-1.0.0.apk. Header: Content-Type application/vnd.android.package-archive.
+          · Versi & ukuran di .apk-meta.
+          · SHA-256 sertifikat penandatangan di .apk-hash (cukup sekali, tidak berubah antar-versi):
+            apksigner verify --print-certs gatra-hub.apk  → baris "Signer #1 certificate SHA-256 digest"
+        -->
         <div class="cta-actions">
-          <a href="#" class="btn btn-light">Coba Gatra Hub <svg><use href="#i-arrow"/></svg></a>
+          <a href="/download/android" class="btn btn-light" download>
+            <svg><use href="#i-download"/></svg> Unduh APK Gatra Hub
+          </a>
+          <!-- TODO: ganti href dengan tautan form demo -->
           <a href="#" class="btn btn-outline-light">Minta demo</a>
         </div>
+        <p class="apk-meta">Versi <b>1.0.0</b><span>·</span><b>61 MB</b><span>·</span>Android 7.0 ke atas</p>
+
+        <ol class="apk-steps">
+          <li>Unduh, lalu buka file APK dari notifikasi atau folder Download.</li>
+          <li>Jika diminta, izinkan <b>Instal aplikasi tidak dikenal</b> untuk browser Anda.</li>
+          <li>Ketuk <b>Instal</b>, lalu masuk dengan akun kantor Anda.</li>
+        </ol>
+
+        <details class="apk-verify">
+          <summary>Verifikasi keaslian file (SHA-256 sertifikat)</summary>
+          <div class="apk-hash">
+            <code data-copy-src>88:6F:2C:29:D9:B9:DF:6F:38:AB:89:49:0D:68:FC:AE:22:B6:A3:C3:6F:03:6F:54:05:2E:8C:01:A6:2B:B8:13</code>
+            <button type="button" class="apk-copy" data-copy><svg><use href="#i-copy"/></svg><span>Salin</span></button>
+          </div>
+          <p>Cocokkan dengan hasil <code>apksigner verify --print-certs</code> pada file yang Anda unduh. Jika berbeda, jangan instal file tersebut.</p>
+        </details>
       </div>
       <div class="cta-art" aria-hidden="true">
         <div class="cta-card">
